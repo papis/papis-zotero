@@ -138,7 +138,7 @@ class PapisRequestHandler(http.server.BaseHTTPRequestHandler):
         self.set_list = set_list
         super().__init__(request, client_address, server)
 
-    def log_message(self, fmt: str, *args: Any) -> None:  # ruff:ignore[no-self-use]
+    def log_message(self, fmt: str, *args: Any) -> None:  # ruff:ignore[unused-self]
         logger.info(fmt, *args)
 
     def set_zotero_headers(self) -> None:
