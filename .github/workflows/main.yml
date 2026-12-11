@@ -46,9 +46,9 @@ jobs:
       run: |
         make ruff
 
-    - name: Lint with mypy
+    - name: Lint with ty
       run: |
-        make mypy
+        make ty
 
     - name: Test with pytest
       run: |
