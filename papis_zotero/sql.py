@@ -234,10 +234,10 @@ def add_from_sql(input_path: str,
     :param outpath: path where all items will be exported to created if not
         existing
     """
-    from papis.config import get_lib_dirs, getformatpattern
+    from papis.config import get_lib, getformatpattern
 
     if out_folder is None:
-        out_folder = get_lib_dirs()[0]
+        out_folder = get_lib().path
 
     if not os.path.exists(input_path):
         raise FileNotFoundError(

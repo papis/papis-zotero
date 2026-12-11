@@ -138,8 +138,8 @@ class PapisRequestHandler(http.server.BaseHTTPRequestHandler):
         self.set_list = set_list
         super().__init__(request, client_address, server)
 
-    def log_message(self, fmt: str, *args: Any) -> None:  # ruff:ignore[unused-self]
-        logger.info(fmt, *args)
+    def log_message(self, format: str, *args: Any) -> None:  # ruff:ignore[unused-self]
+        logger.info(format, *args)
 
     def set_zotero_headers(self) -> None:
         self.send_header("X-Zotero-Version", ZOTERO_VERSION)
@@ -258,7 +258,7 @@ class PapisRequestHandler(http.server.BaseHTTPRequestHandler):
         </html>
         """
         full_html = html_template.lstrip().format(**data)
-        temp_html = tempfile.mktemp(suffix=".html")
+        _, temp_html = tempfile.mkstemp(suffix=".html")
         logger.debug("Writing temporary HTML: '%s'.", temp_html)
         with open(temp_html, mode="w", encoding="utf-8") as f:
             f.write(full_html)
