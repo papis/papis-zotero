@@ -24,7 +24,7 @@ def test_simple(tmp_library: TemporaryLibrary) -> None:
     db.initialize()
 
     from papis.id import ID_KEY_NAME
-    from papis.yaml import Loader  # type: ignore[attr-defined]
+    from papis.yaml import Loader
 
     doc, = db.query_dict({"author": "Magnus"})
     with open(doc.get_info_file(), encoding="utf-8") as fd:

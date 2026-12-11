@@ -37,7 +37,7 @@ dependencies = [ "papis>=0.16,<0.17" ]
 
 [project.optional-dependencies]
 develop = [
-    "mypy>=0.7",
+    "ty>=1",
     "pytest",
     "pytest-cov",
     "ruff",
@@ -104,14 +104,6 @@ combine-as-imports = true
 known-first-party = ["papis"]
 known-local-folder = ["papis_zotero"]
 required-imports = ["from __future__ import annotations"]
-
-[tool.mypy]
-python_version = "3.10"
-strict = true
-show_column_numbers = true
-hide_error_codes = false
-pretty = true
-warn_unused_ignores = true
 
 [tool.typos.default]
 extend-ignore-re = [

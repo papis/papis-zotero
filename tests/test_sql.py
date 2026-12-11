@@ -36,7 +36,7 @@ def test_simple(tmp_library: TemporaryLibrary) -> None:
 
     info_name = os.path.join(os.path.dirname(__file__), "resources", "sql_out.yaml")
     with open(info_name, encoding="utf-8") as fd:
-        data = yaml.load(fd, Loader=papis.yaml.Loader)  # type: ignore[attr-defined]
+        data = yaml.load(fd, Loader=papis.yaml.Loader)
         expected_doc = papis.document.from_data(data)
 
     assert expected_doc["author"] == doc["author"]
