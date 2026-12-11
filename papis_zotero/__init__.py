@@ -91,8 +91,8 @@ def do_importer(from_bibtex: str | None,
                 link: bool) -> None:
     """Import zotero libraries into papis libraries."""
     if outfolder is None:
-        from papis.config import get_lib_dirs
-        outfolder = get_lib_dirs()[0]
+        from papis.config import get_lib
+        outfolder = get_lib().path
 
     if not os.path.exists(outfolder):
         os.makedirs(outfolder)

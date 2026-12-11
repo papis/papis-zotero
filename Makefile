@@ -23,9 +23,9 @@ ruff:								## Run ruff checks
 	ruff check papis_zotero tests
 .PHONY: ruff
 
-mypy:								## Run (strict) mypy checks
-	$(PYTHON) -m mypy papis_zotero tests
-.PHONY: mypy
+ty:									## Run ty checks
+	ty check papis_zotero tests
+.PHONY: ty
 
 pytest:								## Run pytest test and doctests
 	$(PYTHON) -m pytest -rswx -v -s tests
